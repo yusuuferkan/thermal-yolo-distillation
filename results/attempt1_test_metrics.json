@@ -1,0 +1,44 @@
+{
+  "teacher": {
+    "weights": "runs/attempt1_default_lr/teacher/weights/best.pt",
+    "split": "test",
+    "mAP50": 0.3369069540463231,
+    "mAP50-95": 0.19078844615342172,
+    "precision": 0.7421095995346612,
+    "recall": 0.2923557164330266,
+    "mAP50-95_per_class": {
+      "person": 0.2839402989757475,
+      "car": 0.0976365933310959
+    },
+    "parameters": 11136374,
+    "cpu_ms_per_image": 99.0080829942599
+  },
+  "student": {
+    "weights": "runs/attempt1_default_lr/student/weights/best.pt",
+    "split": "test",
+    "mAP50": 0.41136922225238,
+    "mAP50-95": 0.20349847010296154,
+    "precision": 0.7135783479050382,
+    "recall": 0.3440409488006641,
+    "mAP50-95_per_class": {
+      "person": 0.24578452714249682,
+      "car": 0.16121241306342632
+    },
+    "parameters": 3138246,
+    "cpu_ms_per_image": 49.00924998219125
+  },
+  "distill": {
+    "weights": "runs/attempt1_default_lr/distill/weights/best.pt",
+    "split": "test",
+    "mAP50": 0.31580248367655955,
+    "mAP50-95": 0.14162710034472942,
+    "precision": 0.6999198315699636,
+    "recall": 0.26071754668391106,
+    "mAP50-95_per_class": {
+      "person": 0.19596724905098956,
+      "car": 0.08728695163846929
+    },
+    "parameters": 3138246,
+    "cpu_ms_per_image": 50.90679199201986
+  }
+}

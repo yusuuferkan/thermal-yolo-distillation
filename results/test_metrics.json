@@ -1,0 +1,72 @@
+{
+  "yolov8s_coco": {
+    "weights": "weights/yolov8s.pt",
+    "split": "test",
+    "mAP50": 0.5370049571004438,
+    "mAP50-95": 0.2948729099632193,
+    "precision": 0.722926218945835,
+    "recall": 0.46183509154623303,
+    "mAP50-95_per_class": {
+      "person": 0.30730499202984835,
+      "car": 0.28244082789659036
+    },
+    "parameters": 11166560,
+    "cpu_ms_per_image": 96.7887089936994
+  },
+  "yolov8n_coco": {
+    "weights": "weights/yolov8n.pt",
+    "split": "test",
+    "mAP50": 0.5006536312734846,
+    "mAP50-95": 0.26706453289006676,
+    "precision": 0.7271170372999399,
+    "recall": 0.43755627002324804,
+    "mAP50-95_per_class": {
+      "person": 0.268840954381704,
+      "car": 0.2652881113984294
+    },
+    "parameters": 3157200,
+    "cpu_ms_per_image": 43.59954199753702
+  },
+  "teacher": {
+    "weights": "runs/teacher/weights/last.pt",
+    "split": "test",
+    "mAP50": 0.45467430939882203,
+    "mAP50-95": 0.2485467705842635,
+    "precision": 0.8418243277264968,
+    "recall": 0.3642249024880629,
+    "mAP50-95_per_class": {
+      "person": 0.3312731097226233,
+      "car": 0.16582043144590355
+    },
+    "parameters": 11136374,
+    "cpu_ms_per_image": 100.34695899230428
+  },
+  "student": {
+    "weights": "runs/student/weights/last.pt",
+    "split": "test",
+    "mAP50": 0.3905400430002727,
+    "mAP50-95": 0.2009269294152381,
+    "precision": 0.8045937791140527,
+    "recall": 0.32534160486546426,
+    "mAP50-95_per_class": {
+      "person": 0.25790158952177034,
+      "car": 0.1439522693087058
+    },
+    "parameters": 3138246,
+    "cpu_ms_per_image": 42.68358301487751
+  },
+  "distill": {
+    "weights": "runs/distill/weights/last.pt",
+    "split": "test",
+    "mAP50": 0.41841695917851524,
+    "mAP50-95": 0.2131407917836393,
+    "precision": 0.8416639234310934,
+    "recall": 0.3431069933079373,
+    "mAP50-95_per_class": {
+      "person": 0.27325043528611725,
+      "car": 0.15303114828116135
+    },
+    "parameters": 3138246,
+    "cpu_ms_per_image": 42.52320897649042
+  }
+}

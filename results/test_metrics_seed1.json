@@ -1,0 +1,30 @@
+{
+  "student_seed1": {
+    "weights": "runs/student_seed1/weights/last.pt",
+    "split": "test",
+    "mAP50": 0.3793733928939726,
+    "mAP50-95": 0.18959909201607608,
+    "precision": 0.7414137072357161,
+    "recall": 0.33046550135260405,
+    "mAP50-95_per_class": {
+      "person": 0.24420142407800918,
+      "car": 0.13499675995414306
+    },
+    "parameters": 3138246,
+    "cpu_ms_per_image": 44.725249987095594
+  },
+  "distill_seed1": {
+    "weights": "runs/distill_seed1/weights/last.pt",
+    "split": "test",
+    "mAP50": 0.39934946121927684,
+    "mAP50-95": 0.20841073721477796,
+    "precision": 0.8071266146828605,
+    "recall": 0.33942601730054167,
+    "mAP50-95_per_class": {
+      "person": 0.26598414643994733,
+      "car": 0.15083732798960864
+    },
+    "parameters": 3138246,
+    "cpu_ms_per_image": 42.061957996338606
+  }
+}
