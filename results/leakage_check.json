@@ -1,0 +1,237 @@
+{
+  "test_videos": [
+    "4FRnNpmSmwktFJKjg",
+    "5RSrbWYu9eokv5bvR",
+    "6tLtjdkv5K5BuhB37",
+    "SCiKdG3MqZfiE292B",
+    "ZAtDSNuZZjkZFvMAo",
+    "ePoikf5LyTTfqchga",
+    "t3f7QC8hZr6zYXpEZ",
+    "vbrSzr4vFTm5QwuGH"
+  ],
+  "test_frames": 3749,
+  "max_dist": 8,
+  "splits": {
+    "images_thermal_train": {
+      "images": 10742,
+      "video_ids_in_names": 133,
+      "shared_video_ids": [],
+      "exact_duplicates": [],
+      "min_hamming_distance": 5,
+      "near_duplicates": 425,
+      "near_duplicate_examples": [
+        [
+          "data/video-KTtJnXH7CcPgLeF2G-frame-000454-p8y4epcf7u5Mw3agt.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000689-usRuhrFsFq9Naqtck.jpg",
+          8
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000561-36v6wepLYmgoLyJ7g.jpg",
+          8
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000565-La76kHtWDJymANaD7.jpg",
+          8
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000566-it7zRFg6zcek9sZJn.jpg",
+          8
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000567-okdZ6tMJCPZJEMFSE.jpg",
+          8
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000568-mGz96p98j32EhhnYo.jpg",
+          8
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000569-RCR5hX6zkf6gFXB74.jpg",
+          8
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000570-Fh4p24HJEpnS9Whn6.jpg",
+          7
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000571-cnBQ2uAvYK6awofyQ.jpg",
+          8
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000572-uPXJ7uyR4ihSwP3Yv.jpg",
+          8
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000575-LQnCzQiT4AREBeLpQ.jpg",
+          6
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000576-7xba38Pai8JR28RL6.jpg",
+          8
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000578-T75t4b79Bd3A7G9ho.jpg",
+          8
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000579-gMXMbrzk2kaKZZSxa.jpg",
+          7
+        ],
+        [
+          "data/video-MoCHppHsM4bnncPmS-frame-003409-M4x2mNR4tRP8LNbSL.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000583-9pWv7AgL97MBtd23i.jpg",
+          7
+        ],
+        [
+          "data/video-QvjyFt7jvqczmaoNZ-frame-001500-oRfP5fFWRhJjovcCZ.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000308-5E9nxHWktNz4dzTM9.jpg",
+          8
+        ],
+        [
+          "data/video-aMQG7QCtJKfnEdue5-frame-000430-egyEPL5TCMs3t7Cvc.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000309-BBNaifq8Z4x2vaNXQ.jpg",
+          8
+        ],
+        [
+          "data/video-aMQG7QCtJKfnEdue5-frame-000430-egyEPL5TCMs3t7Cvc.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000310-5tDeeyPS9PCNFcEu4.jpg",
+          8
+        ],
+        [
+          "data/video-dpPsuZToLaq9myAK8-frame-001858-4pxndTTuZcdTtQqHu.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000824-9hErYtDnmArkPJ23p.jpg",
+          8
+        ],
+        [
+          "data/video-dpPsuZToLaq9myAK8-frame-001858-4pxndTTuZcdTtQqHu.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000826-aNPaa6nYp3xBiEg5Z.jpg",
+          8
+        ]
+      ]
+    },
+    "images_thermal_val": {
+      "images": 1144,
+      "video_ids_in_names": 17,
+      "shared_video_ids": [],
+      "exact_duplicates": [],
+      "min_hamming_distance": 5,
+      "near_duplicates": 63,
+      "near_duplicate_examples": [
+        [
+          "data/video-M3RnGhMTucGPeqziZ-frame-007500-vwn8Jhgdt5vH7dp5r.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000558-C5FtBhxYRxHdDcyy8.jpg",
+          8
+        ],
+        [
+          "data/video-M3RnGhMTucGPeqziZ-frame-007500-vwn8Jhgdt5vH7dp5r.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000559-aoLfuxbj63D7WCuqr.jpg",
+          7
+        ],
+        [
+          "data/video-M3RnGhMTucGPeqziZ-frame-007500-vwn8Jhgdt5vH7dp5r.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000561-36v6wepLYmgoLyJ7g.jpg",
+          8
+        ],
+        [
+          "data/video-Qk8msXvMopoYNDdco-frame-000345-pvxWtgbmtN9iQJPL3.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000304-ty8pG5XHqai3BHiP6.jpg",
+          8
+        ],
+        [
+          "data/video-Qk8msXvMopoYNDdco-frame-000345-pvxWtgbmtN9iQJPL3.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000306-97kLqrmgHr8cN6rjg.jpg",
+          8
+        ],
+        [
+          "data/video-Qk8msXvMopoYNDdco-frame-000345-pvxWtgbmtN9iQJPL3.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000307-kgBFMDvK5sDuX2EbX.jpg",
+          8
+        ],
+        [
+          "data/video-Qk8msXvMopoYNDdco-frame-000345-pvxWtgbmtN9iQJPL3.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000309-BBNaifq8Z4x2vaNXQ.jpg",
+          8
+        ],
+        [
+          "data/video-Qk8msXvMopoYNDdco-frame-000345-pvxWtgbmtN9iQJPL3.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000310-5tDeeyPS9PCNFcEu4.jpg",
+          8
+        ],
+        [
+          "data/video-Qk8msXvMopoYNDdco-frame-000435-QrWduCsT8rN5SXfzk.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000823-veuWEP5huGffnN3vn.jpg",
+          8
+        ],
+        [
+          "data/video-nMfT5vK8MfEEjQ44W-frame-004861-hBYNRYtBfTDPBASrY.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000606-KSnqqrCFMqnbcfuNo.jpg",
+          8
+        ],
+        [
+          "data/video-nMfT5vK8MfEEjQ44W-frame-005026-5gTpyAzRac5esXyMp.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000599-CPxTheDX4nRPxga9a.jpg",
+          8
+        ],
+        [
+          "data/video-nMfT5vK8MfEEjQ44W-frame-005026-5gTpyAzRac5esXyMp.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000692-xFwrizKLm72Ht3p6Q.jpg",
+          8
+        ],
+        [
+          "data/video-nMfT5vK8MfEEjQ44W-frame-005026-5gTpyAzRac5esXyMp.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000798-gcQqHMC7aK9rGELah.jpg",
+          7
+        ],
+        [
+          "data/video-nMfT5vK8MfEEjQ44W-frame-005026-5gTpyAzRac5esXyMp.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000799-ehN5FNvHactsKH43K.jpg",
+          7
+        ],
+        [
+          "data/video-nMfT5vK8MfEEjQ44W-frame-005026-5gTpyAzRac5esXyMp.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000800-nR37JyGDTWdM9zyuC.jpg",
+          6
+        ],
+        [
+          "data/video-nMfT5vK8MfEEjQ44W-frame-005026-5gTpyAzRac5esXyMp.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000801-as43PuANuT3EdshfD.jpg",
+          5
+        ],
+        [
+          "data/video-nMfT5vK8MfEEjQ44W-frame-005026-5gTpyAzRac5esXyMp.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000802-xyeWXKCGscqJc8f7R.jpg",
+          5
+        ],
+        [
+          "data/video-nMfT5vK8MfEEjQ44W-frame-005026-5gTpyAzRac5esXyMp.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000803-5PdfJwjrpsKY3hPCw.jpg",
+          5
+        ],
+        [
+          "data/video-nMfT5vK8MfEEjQ44W-frame-005026-5gTpyAzRac5esXyMp.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000804-ebQq4zK6bCHwthZzz.jpg",
+          5
+        ],
+        [
+          "data/video-nMfT5vK8MfEEjQ44W-frame-005026-5gTpyAzRac5esXyMp.jpg",
+          "video-ePoikf5LyTTfqchga-frame-000805-gAW9kogaKgNCBWYNX.jpg",
+          5
+        ]
+      ]
+    }
+  },
+  "passed": true
+}

@@ -20,9 +20,14 @@ LABELS = {
     "teacher": "YOLOv8s fine-tuned (teacher)",
     "student": "YOLOv8n fine-tuned",
     "distill": "YOLOv8n distilled",
+    "student_s1": "YOLOv8n fine-tuned (seed 1)",
+    "distill_s1": "YOLOv8n distilled (seed 1)",
+    "small_teacher": "YOLOv8s, 6-video teacher",
+    "distill_smallteacher": "YOLOv8n distilled from 6-video teacher",
 }
 COLORS = {"yolov8s_coco": "#9aa5b1", "yolov8n_coco": "#c7ced6", "teacher": "#1f5f99", "student": "#d98c1f",
-          "distill": "#2e8b57"}
+          "distill": "#2e8b57", "student_s1": "#f0b357", "distill_s1": "#6fbf8e", "small_teacher": "#7fa7cf",
+          "distill_smallteacher": "#a05195"}
 
 
 def _key(name: str, prefix: str) -> str:
