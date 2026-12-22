@@ -1,6 +1,7 @@
 """Command line interface.
 
     thermaldistill prepare  data/parquet/*.parquet --out data/flir_thermal
+    thermaldistill prepare-coco --train <adas>/images_thermal_train --val <adas>/images_thermal_val --out data/flir_full
     thermaldistill train    --role teacher  --model yolov8s.pt
     thermaldistill train    --role student  --model yolov8n.pt
     thermaldistill train    --role distill  --model yolov8n.pt --teacher runs/teacher/weights/best.pt
@@ -23,6 +24,15 @@ def cmd_prepare(args) -> int:
 
     summary = convert(args.parquet, args.out, val=args.val_videos, test=args.test_videos, seed=args.seed,
                       val_ids=args.val_ids or (), test_ids=args.test_ids or (), train_stride=args.train_stride)
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+def cmd_prepare_coco(args) -> int:
+    from .data import convert_coco
+
+    splits = {"train": args.train, "val": args.val}
+    summary = convert_coco(splits, args.out, test_from=args.test_from or None)
     print(json.dumps(summary, indent=2))
     return 0
 
@@ -155,6 +165,14 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--test-ids", nargs="+", help="explicit test video ids")
     pr.add_argument("--train-stride", type=int, default=1, help="keep every n-th training frame")
     pr.set_defaults(func=cmd_prepare)
+
+    pc = sub.add_parser("prepare-coco", help="convert FLIR ADAS v2 folders (coco.json + data/) to a YOLO dataset")
+    pc.add_argument("--train", required=True, help="e.g. data/flir_adas_v2/images_thermal_train")
+    pc.add_argument("--val", required=True, help="e.g. data/flir_adas_v2/images_thermal_val")
+    pc.add_argument("--test-from", default="data/flir_thermal",
+                    help="YOLO dataset whose test split is reused (the held-out video); '' to skip")
+    pc.add_argument("--out", default="data/flir_full")
+    pc.set_defaults(func=cmd_prepare_coco)
 
     t = sub.add_parser("train", help="train a teacher, a plain student or a distilled student")
     t.add_argument("--role", choices=["teacher", "student", "distill"], required=True)

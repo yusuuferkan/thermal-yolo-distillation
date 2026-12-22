@@ -6,7 +6,7 @@ import pytest
 import torch
 from PIL import Image
 
-from thermaldistill.data import CLASS_NAMES, assign_splits, convert, parse_name, to_yolo_lines
+from thermaldistill.data import CLASS_NAMES, assign_splits, convert, convert_coco, parse_name, to_yolo_lines
 from thermaldistill.distill import KDConfig, kd_losses
 
 
@@ -83,6 +83,51 @@ def test_convert_writes_yolo_dataset(tmp_path):
     assert summary["train"]["frames"] == 4
     assert sorted(p.name for p in (tmp_path / "ds2" / "images" / "train").glob("*.jpg"))[:2] == [
         "vid2_000000.jpg", "vid2_000002.jpg"]
+
+
+def _coco_folder(root: Path, n_images: int, seed: int) -> Path:
+    """A tiny folder in the FLIR ADAS v2 layout: coco.json + data/*.jpg."""
+    import json
+
+    (root / "data").mkdir(parents=True)
+    images, anns = [], []
+    for i in range(n_images):
+        name = f"data/video-v{seed}-frame-{i:06d}-x.jpg"
+        (root / name).write_bytes(_jpeg(seed * 100 + i))
+        images.append({"id": i, "file_name": name, "width": 80, "height": 64})
+    # image 0: a person, a car, a bike (dropped) and a too-thin person (dropped); image 1: one car; rest: empty
+    anns += [{"id": 1, "image_id": 0, "category_id": 1, "bbox": [10, 10, 20, 30]},
+             {"id": 2, "image_id": 0, "category_id": 3, "bbox": [70, 50, 20, 20]},
+             {"id": 3, "image_id": 0, "category_id": 2, "bbox": [5, 5, 10, 10]},
+             {"id": 4, "image_id": 0, "category_id": 1, "bbox": [5, 5, 2, 30]},
+             {"id": 5, "image_id": 1, "category_id": 3, "bbox": [0, 0, 8, 8]}]
+    (root / "coco.json").write_text(json.dumps({"images": images, "annotations": anns, "categories": []}))
+    return root
+
+
+def test_convert_coco_writes_yolo_dataset(tmp_path):
+    train = _coco_folder(tmp_path / "images_thermal_train", 3, seed=1)
+    val = _coco_folder(tmp_path / "images_thermal_val", 2, seed=2)
+    old = tmp_path / "old"
+    (old / "images" / "test").mkdir(parents=True)
+    (old / "labels" / "test").mkdir(parents=True)
+    (old / "images" / "test" / "t_000001.jpg").write_bytes(_jpeg(7))
+    (old / "labels" / "test" / "t_000001.txt").write_text("0 0.5 0.5 0.1 0.2\n1 0.2 0.2 0.1 0.1\n")
+
+    summary = convert_coco({"train": train, "val": val}, tmp_path / "ds", test_from=old)
+    assert summary["train"] == {"frames": 3, "boxes": {"person": 1, "car": 2}}
+    assert summary["val"]["frames"] == 2 and summary["test"] == {"frames": 1, "boxes": {"person": 1, "car": 1}}
+
+    lab = (tmp_path / "ds" / "labels" / "train" / "video-v1-frame-000000-x.txt").read_text().splitlines()
+    assert [l.split()[0] for l in lab] == ["0", "1"]  # bike and thin box dropped
+    cls, cx, cy, w, h = map(float, lab[1].split())  # car clipped to the 80x64 image
+    assert cx == pytest.approx(75 / 80) and w == pytest.approx(10 / 80) and h == pytest.approx(14 / 64)
+    assert (tmp_path / "ds" / "labels" / "train" / "video-v1-frame-000002-x.txt").read_text() == ""
+    img = tmp_path / "ds" / "images" / "train" / "video-v1-frame-000000-x.jpg"
+    assert img.read_bytes() == (train / "data" / img.name).read_bytes()
+    assert (tmp_path / "ds" / "images" / "test" / "t_000001.jpg").is_file()
+    yaml = (tmp_path / "ds" / "data.yaml").read_text()
+    assert "train: images/train" in yaml and "val: images/val" in yaml and "test: images/test" in yaml
 
 
 # -------------------------------------------------------------------- KD

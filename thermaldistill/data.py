@@ -136,6 +136,72 @@ def convert(parquet_files: Iterable[str | Path], out_dir: str | Path, val: int =
     }
 
 
+def _link_or_copy(src: Path, dst: Path) -> None:
+    import shutil
+
+    if dst.exists():
+        dst.unlink()
+    try:
+        dst.hardlink_to(src)
+    except OSError:
+        shutil.copy2(src, dst)
+
+
+def convert_coco(splits: dict[str, str | Path], out_dir: str | Path, test_from: str | Path | None = None) -> dict:
+    """Build a YOLO dataset from FLIR ADAS v2 folders in the official layout.
+
+    ``splits`` maps a split name to a folder holding ``coco.json`` and ``data/*.jpg``, for example
+    ``{"train": ".../images_thermal_train", "val": ".../images_thermal_val"}``. Only person and car
+    are kept (``FLIR_TO_CLASS``); images without either still get an (empty) label file, as background.
+
+    ``test_from`` is an existing YOLO dataset (such as ``data/flir_thermal``) whose ``test`` split is
+    reused as is, so that the new models are scored on exactly the same frames as the old ones.
+
+    Images are hard-linked (copied if the file system can't), so the dataset takes almost no extra space.
+    """
+    import json
+
+    out = Path(out_dir)
+    frames: Counter = Counter()
+    boxes: dict[str, Counter] = defaultdict(Counter)
+    for part, folder in splits.items():
+        folder = Path(folder)
+        coco = json.loads((folder / "coco.json").read_text())
+        anns: dict[int, list] = defaultdict(list)
+        for a in coco["annotations"]:
+            anns[a["image_id"]].append(a)
+        (out / "images" / part).mkdir(parents=True, exist_ok=True)
+        (out / "labels" / part).mkdir(parents=True, exist_ok=True)
+        for img in coco["images"]:
+            src = folder / img["file_name"]
+            stem = Path(img["file_name"]).stem
+            a = anns.get(img["id"], [])
+            lines = to_yolo_lines([x["bbox"] for x in a], [x["category_id"] for x in a], img["width"], img["height"])
+            _link_or_copy(src, out / "images" / part / f"{stem}{src.suffix}")
+            (out / "labels" / part / f"{stem}.txt").write_text("\n".join(lines) + ("\n" if lines else ""))
+            frames[part] += 1
+            for line in lines:
+                boxes[part][CLASS_NAMES[int(line.split()[0])]] += 1
+
+    if test_from is not None:
+        src = Path(test_from)
+        for kind in ("images", "labels"):
+            (out / kind / "test").mkdir(parents=True, exist_ok=True)
+            for f in sorted((src / kind / "test").iterdir()):
+                _link_or_copy(f, out / kind / "test" / f.name)
+                if kind == "labels":
+                    for line in f.read_text().splitlines():
+                        boxes["test"][CLASS_NAMES[int(line.split()[0])]] += 1
+                else:
+                    frames["test"] += 1
+
+    parts = list(splits) + (["test"] if test_from is not None else [])
+    yaml = [f"path: {out.resolve()}"] + [f"{p}: images/{p}" for p in parts] + ["names:"]
+    yaml += [f"  {i}: {n}" for i, n in enumerate(CLASS_NAMES)]
+    (out / "data.yaml").write_text("\n".join(yaml) + "\n")
+    return {p: {"frames": frames[p], "boxes": dict(boxes[p])} for p in parts}
+
+
 COCO_IDS = {0: 0, 1: 2}  # our person/car -> COCO person/car
 
 
