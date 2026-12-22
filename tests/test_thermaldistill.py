@@ -130,6 +130,16 @@ def test_convert_coco_writes_yolo_dataset(tmp_path):
     assert "train: images/train" in yaml and "val: images/val" in yaml and "test: images/test" in yaml
 
 
+
+def test_evaluate_gpu_latency_flag():
+    from thermaldistill.cli import _cuda_device, build_parser
+
+    args = build_parser().parse_args(["evaluate", "a.pt", "--gpu-latency", "--device", "1"])
+    assert args.gpu_latency and _cuda_device(args.device) == "cuda:1"
+    assert not build_parser().parse_args(["evaluate", "a.pt"]).gpu_latency
+    assert _cuda_device("cuda:2") == "cuda:2" and _cuda_device("0,1") == "cuda:0"
+
+
 # -------------------------------------------------------------------- KD
 def _head(b=2, nc=3, reg_max=16, a=50, seed=0):
     g = torch.Generator().manual_seed(seed)
