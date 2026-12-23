@@ -1,0 +1,146 @@
+{
+  "yolov8s_coco": {
+    "weights": "yolov8s.pt",
+    "split": "val",
+    "mAP50": 0.49359564773641507,
+    "mAP50-95": 0.296346026237246,
+    "precision": 0.6994168746967007,
+    "recall": 0.42799171350486254,
+    "mAP50-95_per_class": {
+      "person": 0.22187214311532086,
+      "car": 0.37081990935917114
+    },
+    "parameters": 11166560,
+    "cpu_ms_per_image": 154.96039693243802,
+    "gpu_ms_per_image": 1.348479986190796,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "yolov8n_coco": {
+    "weights": "yolov8n.pt",
+    "split": "val",
+    "mAP50": 0.4011951321324772,
+    "mAP50-95": 0.22873116680951763,
+    "precision": 0.6135616578730477,
+    "recall": 0.3524849324186708,
+    "mAP50-95_per_class": {
+      "person": 0.16865129286317368,
+      "car": 0.28881104075586145
+    },
+    "parameters": 3157200,
+    "cpu_ms_per_image": 44.28916284814477,
+    "gpu_ms_per_image": 1.3764480352401733,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "full_teacher": {
+    "weights": "runs/full_teacher/weights/best.pt",
+    "split": "val",
+    "mAP50": 0.8023716480115406,
+    "mAP50-95": 0.5151114029986043,
+    "precision": 0.8581319350469383,
+    "recall": 0.7112170346933984,
+    "mAP50-95_per_class": {
+      "person": 0.44318282448793056,
+      "car": 0.5870399815092778
+    },
+    "parameters": 11136374,
+    "cpu_ms_per_image": 147.547977976501,
+    "gpu_ms_per_image": 1.5380480289459229,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "full_student": {
+    "weights": "runs/full_student/weights/best.pt",
+    "split": "val",
+    "mAP50": 0.7551834455834048,
+    "mAP50-95": 0.46075174929156554,
+    "precision": 0.8168720474047212,
+    "recall": 0.66812118592127,
+    "mAP50-95_per_class": {
+      "person": 0.38139468711299035,
+      "car": 0.5401088114701407
+    },
+    "parameters": 3138246,
+    "cpu_ms_per_image": 54.35563996434212,
+    "gpu_ms_per_image": 1.6087039709091187,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "full_student_s1": {
+    "weights": "runs/full_student_s1/weights/best.pt",
+    "split": "val",
+    "mAP50": 0.7562329100792549,
+    "mAP50-95": 0.46237561061295046,
+    "precision": 0.8276979565080168,
+    "recall": 0.6663813950442334,
+    "mAP50-95_per_class": {
+      "person": 0.38272673692714526,
+      "car": 0.5420244842987556
+    },
+    "parameters": 3138246,
+    "cpu_ms_per_image": 54.514148039743304,
+    "gpu_ms_per_image": 1.691648006439209,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "full_distill": {
+    "weights": "runs/full_distill/weights/best.pt",
+    "split": "val",
+    "mAP50": 0.753705691683602,
+    "mAP50-95": 0.46094885576748135,
+    "precision": 0.8361111260825436,
+    "recall": 0.6549429033627309,
+    "mAP50-95_per_class": {
+      "person": 0.3781867740836939,
+      "car": 0.543710937451269
+    },
+    "parameters": 3138246,
+    "cpu_ms_per_image": 53.74184716492891,
+    "gpu_ms_per_image": 1.5384000539779663,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "full_distill_s1": {
+    "weights": "runs/full_distill_s1/weights/best.pt",
+    "split": "val",
+    "mAP50": 0.7545735538467586,
+    "mAP50-95": 0.4621002870647802,
+    "precision": 0.8275944530099193,
+    "recall": 0.657215643038833,
+    "mAP50-95_per_class": {
+      "person": 0.38179848855234955,
+      "car": 0.5424020855772108
+    },
+    "parameters": 3138246,
+    "cpu_ms_per_image": 54.05535805039108,
+    "gpu_ms_per_image": 1.485983967781067,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "small_teacher": {
+    "weights": "runs/small_teacher/weights/last.pt",
+    "split": "val",
+    "mAP50": 0.40831036059593667,
+    "mAP50-95": 0.2232733215460097,
+    "precision": 0.6379245210069489,
+    "recall": 0.378643643556004,
+    "mAP50-95_per_class": {
+      "person": 0.16322453184932423,
+      "car": 0.2833221112426952
+    },
+    "parameters": 11136374,
+    "cpu_ms_per_image": 157.95262204483151,
+    "gpu_ms_per_image": 1.3893439769744873,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "full_distill_smallteacher": {
+    "weights": "runs/full_distill_smallteacher/weights/best.pt",
+    "split": "val",
+    "mAP50": 0.6649622196378933,
+    "mAP50-95": 0.3938398831857178,
+    "precision": 0.6975685181110557,
+    "recall": 0.6108031515121597,
+    "mAP50-95_per_class": {
+      "person": 0.31433309136543064,
+      "car": 0.47334667500600486
+    },
+    "parameters": 3138246,
+    "cpu_ms_per_image": 44.24427612684667,
+    "gpu_ms_per_image": 1.2983039617538452,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+  }
+}

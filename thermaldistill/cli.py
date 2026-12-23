@@ -1,6 +1,7 @@
 """Command line interface.
 
     thermaldistill prepare  data/parquet/*.parquet --out data/flir_thermal
+    thermaldistill prepare-coco --train <adas>/images_thermal_train --val <adas>/images_thermal_val --out data/flir_full
     thermaldistill train    --role teacher  --model yolov8s.pt
     thermaldistill train    --role student  --model yolov8n.pt
     thermaldistill train    --role distill  --model yolov8n.pt --teacher runs/teacher/weights/best.pt
@@ -23,6 +24,15 @@ def cmd_prepare(args) -> int:
 
     summary = convert(args.parquet, args.out, val=args.val_videos, test=args.test_videos, seed=args.seed,
                       val_ids=args.val_ids or (), test_ids=args.test_ids or (), train_stride=args.train_stride)
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+def cmd_prepare_coco(args) -> int:
+    from .data import convert_coco
+
+    splits = {"train": args.train, "val": args.val}
+    summary = convert_coco(splits, args.out, test_from=args.test_from or None)
     print(json.dumps(summary, indent=2))
     return 0
 
@@ -106,8 +116,12 @@ def cmd_evaluate(args) -> int:
             "parameters": n_params, "cpu_ms_per_image": cpu_latency(model.model, args.imgsz),
         }
         r = results[name]
+        if args.gpu_latency:
+            r["gpu_ms_per_image"] = gpu_latency(model.model, args.imgsz, args.device)
+            r["gpu_name"] = torch.cuda.get_device_name(torch.device(_cuda_device(args.device)))
         print(f"{name:10s} mAP50 {r['mAP50']:.3f}  mAP50-95 {r['mAP50-95']:.3f}  "
-              f"params {n_params / 1e6:.1f} M  CPU {r['cpu_ms_per_image']:.0f} ms")
+              f"params {n_params / 1e6:.1f} M  CPU {r['cpu_ms_per_image']:.0f} ms"
+              + (f"  GPU {r['gpu_ms_per_image']:.2f} ms" if args.gpu_latency else ""))
         torch.mps.empty_cache() if torch.backends.mps.is_available() else None
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
@@ -140,6 +154,39 @@ def cpu_latency(model, imgsz: int, runs: int = 15) -> float:
     return sorted(times)[len(times) // 2]
 
 
+def _cuda_device(device: str) -> str:
+    device = str(device)
+    return device if device.startswith("cuda") else f"cuda:{device.split(',')[0]}" if device.isdigit() else "cuda:0"
+
+
+def gpu_latency(model, imgsz: int, device: str = "0", runs: int = 100) -> float:
+    """Median CUDA forward time in ms for one ``imgsz`` x ``imgsz`` image (fused, float32, batch 1, no NMS)."""
+    import copy
+
+    import torch
+
+    if not torch.cuda.is_available():
+        raise SystemExit("--gpu-latency needs a CUDA device")
+    dev = torch.device(_cuda_device(device))
+    m = copy.deepcopy(model).float().to(dev).eval()
+    m = m.fuse() if hasattr(m, "fuse") else m
+    x = torch.rand(1, 3, imgsz, imgsz, device=dev)
+    start, end = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+    times = []
+    with torch.no_grad():
+        for _ in range(20):
+            m(x)
+        for _ in range(runs):
+            start.record()
+            m(x)
+            end.record()
+            torch.cuda.synchronize(dev)
+            times.append(start.elapsed_time(end))
+    del m
+    torch.cuda.empty_cache()
+    return sorted(times)[len(times) // 2]
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="thermaldistill", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -155,6 +202,14 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--test-ids", nargs="+", help="explicit test video ids")
     pr.add_argument("--train-stride", type=int, default=1, help="keep every n-th training frame")
     pr.set_defaults(func=cmd_prepare)
+
+    pc = sub.add_parser("prepare-coco", help="convert FLIR ADAS v2 folders (coco.json + data/) to a YOLO dataset")
+    pc.add_argument("--train", required=True, help="e.g. data/flir_adas_v2/images_thermal_train")
+    pc.add_argument("--val", required=True, help="e.g. data/flir_adas_v2/images_thermal_val")
+    pc.add_argument("--test-from", default="data/flir_thermal",
+                    help="YOLO dataset whose test split is reused (the held-out video); '' to skip")
+    pc.add_argument("--out", default="data/flir_full")
+    pc.set_defaults(func=cmd_prepare_coco)
 
     t = sub.add_parser("train", help="train a teacher, a plain student or a distilled student")
     t.add_argument("--role", choices=["teacher", "student", "distill"], required=True)
@@ -186,6 +241,8 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--device", default="mps")
     e.add_argument("--project", default="runs")
     e.add_argument("--out")
+    e.add_argument("--gpu-latency", action="store_true",
+                   help="also time the forward pass on the CUDA device (median of 100, batch 1, float32)")
     e.set_defaults(func=cmd_evaluate)
     return p
 
